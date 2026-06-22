@@ -1,0 +1,219 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cyan: var(--cyan);
+  --color-cyan-foreground: var(--cyan-foreground);
+  --color-orange: var(--orange);
+  --color-orange-foreground: var(--orange-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --font-display: "Orbitron", sans-serif;
+  --font-sans: "Space Grotesk", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.16 0.03 264);
+  --foreground: oklch(0.95 0.01 250);
+
+  --card: oklch(0.21 0.035 264);
+  --card-foreground: oklch(0.95 0.01 250);
+  --popover: oklch(0.19 0.035 264);
+  --popover-foreground: oklch(0.95 0.01 250);
+
+  --primary: oklch(0.72 0.16 45);
+  --primary-foreground: oklch(0.16 0.03 264);
+
+  --secondary: oklch(0.27 0.04 264);
+  --secondary-foreground: oklch(0.95 0.01 250);
+
+  --muted: oklch(0.27 0.04 264);
+  --muted-foreground: oklch(0.68 0.03 255);
+
+  --accent: oklch(0.75 0.13 200);
+  --accent-foreground: oklch(0.16 0.03 264);
+
+  --destructive: oklch(0.62 0.22 25);
+  --destructive-foreground: oklch(0.98 0.01 250);
+
+  --border: oklch(0.34 0.04 264 / 50%);
+  --input: oklch(0.34 0.04 264 / 60%);
+  --ring: oklch(0.75 0.13 200);
+
+  --cyan: oklch(0.78 0.14 200);
+  --cyan-foreground: oklch(0.16 0.03 264);
+  --orange: oklch(0.74 0.17 45);
+  --orange-foreground: oklch(0.16 0.03 264);
+  --success: oklch(0.72 0.16 155);
+  --warning: oklch(0.8 0.16 85);
+
+  --chart-1: oklch(0.74 0.17 45);
+  --chart-2: oklch(0.78 0.14 200);
+  --chart-3: oklch(0.72 0.16 155);
+  --chart-4: oklch(0.8 0.16 85);
+  --chart-5: oklch(0.65 0.2 300);
+
+  /* Gradients & effects */
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.08 270 / 0.6), transparent 60%),
+    radial-gradient(ellipse at bottom right, oklch(0.3 0.09 230 / 0.4), transparent 55%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.74 0.17 45), oklch(0.78 0.14 200));
+  --glass-bg: oklch(0.24 0.04 264 / 0.45);
+  --glass-border: oklch(0.7 0.05 240 / 0.18);
+  --shadow-glow-orange: 0 0 30px -6px oklch(0.74 0.17 45 / 0.5);
+  --shadow-glow-cyan: 0 0 30px -6px oklch(0.78 0.14 200 / 0.5);
+  --shadow-card: 0 12px 40px -12px oklch(0.05 0.02 264 / 0.8);
+}
+
+.dark {
+  --background: oklch(0.16 0.03 264);
+  --foreground: oklch(0.95 0.01 250);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+}
+
+@utility glass-card {
+  background:
+    linear-gradient(180deg, oklch(0.95 0.02 240 / 0.06), transparent 38%),
+    var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+@utility text-gradient {
+  background: var(--gradient-accent);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility glow-orange {
+  box-shadow: var(--shadow-glow-orange);
+}
+
+@utility glow-cyan {
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(78px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(78px) rotate(-360deg); }
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2400px); }
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.14 200 / 0.4); }
+  70% { box-shadow: 0 0 0 12px oklch(0.78 0.14 200 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.78 0.14 200 / 0); }
+}
+
+/* ----- Cosmic hero: realistic glowing star ----- */
+@keyframes corona-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.07); opacity: 1; }
+}
+
+@keyframes flare-flicker {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scaleX(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scaleX(1.18); }
+}
+
+/* A satellite revolves around its parent's center.
+   Set --orbit-r (radius) and animation-duration per element. */
+@keyframes revolve {
+  from { transform: rotate(0deg) translateX(var(--orbit-r)) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes page-enter {
+  0% { opacity: 0; transform: translateY(14px) scale(0.995); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+.animate-orbit { animation: orbit 8s linear infinite; }
+.animate-pulse-ring { animation: pulse-ring 2s infinite; }
+.animate-page-enter { animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-orbit,
+  .animate-page-enter {
+    animation: none !important;
+  }
+}
